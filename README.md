@@ -1,65 +1,37 @@
-# Annuaire des établissements scolaires
+## À propos du projet
 
-Application Streamlit indépendante pour consulter et analyser les établissements du fichier `annuaire_complet.csv`.
+**Annuaire des établissements scolaires** est une application interactive développée avec Python et Streamlit. Elle permet de parcourir un fichier CSV d’établissements, de retrouver une école et d’explorer les données grâce à des indicateurs, des graphiques et une carte.
 
-## Tableau de bord et fonctions
+L’interface adopte un thème inspiré de l’univers scolaire, avec une photo d’illustration et une palette rouge, jaune et bleue. La photo est créditée dans l’application.
 
-- Indicateurs qui suivent les filtres : nombre d’établissements, établissements ouverts, fiches avec téléphone et établissements géolocalisés.
-- Visualisations lisibles : barres classées par type et par service, points classés par région, anneau public/privé, courbe des décennies d’ouverture et classement horizontal des 15 départements; une carte géographique complète le tableau de bord dans son onglet.
-- Recherche rapide par nom, identifiant, commune, code postal, adresse ou contact.
-- Filtres combinables par région, département, type, statut, état, commune et services.
-- Annuaire paginé avec une fiche détaillée qui affiche tous les champs disponibles pour l’établissement.
-- Carte des coordonnées présentes dans le fichier, sans emplacement inventé pour les coordonnées manquantes.
-- Export CSV des résultats actuellement filtrés.
-- Collection de favoris par fichier, avec retrait et export CSV des établissements enregistrés.
-- Bouton pour effacer d’un seul geste tous les filtres actifs.
-- Boutons de filtrage rapide par établissements ouverts, fiches avec téléphone et établissements géolocalisés.
-- Photo locale d’une classe dans l’en-tête et en fond animé discret, avec respect du réglage « réduire les animations » et sans chargement d’image externe.
-- Les graphiques affichent les effectifs exacts; le classement des départements permet la multi-sélection et la sélection directe des barres ou de zones.
-- Onglet « Méthode Python » : étapes de lecture et de contrôle, résumé de la qualité des données et comparaison mesurée de trois algorithmes de comptage.
+### Fonctionnalités
 
-Les favoris restent disponibles pendant la session Streamlit en cours. Ils ne modifient pas le fichier source et sont associés au fichier chargé.
-L’atelier compare une boucle Python, `pandas.apply` et une agrégation vectorisée sur un échantillon déterministe de 10 000 lignes maximum. Il vérifie d’abord que les trois approches produisent les mêmes effectifs; les durées sont indicatives et dépendent de l’environnement.
-La [photo d’illustration](https://images.unsplash.com/photo-1509062522246-3755977927d7) provient d’Unsplash et est utilisée selon la [licence Unsplash](https://unsplash.com/license).
+- Recherche par nom, identifiant, commune, adresse ou coordonnées de contact.
+- Filtres combinables par région, département, type, statut, état et services.
+- Tableau de bord avec indicateurs et graphiques présentant les établissements.
+- Annuaire paginé avec une fiche détaillée pour chaque établissement.
+- Carte des établissements disposant de coordonnées valides.
+- Favoris conservés pendant la session et exportables en CSV.
+- Export des résultats filtrés.
+- Contrôles de qualité qui signalent les identifiants ou noms absents et les identifiants répétés, sans supprimer les données.
+- Onglet **« Méthode Python »** expliquant le traitement des données et comparant trois méthodes pour compter les établissements ouverts par département : boucle Python, `pandas.apply` et calcul vectorisé.
 
-## Prérequis
+### Données
 
-Python 3.10 ou plus récent et le fichier `annuaire_complet.csv` dans le dossier `Downloads` de votre compte Windows. L’application le détecte automatiquement. Pour conserver le CSV ailleurs, indiquez son chemin avec `ANNUAIRE_CSV_PATH`.
+L’application charge par défaut `annuaire_complet.csv` depuis le dossier `Downloads`. Il est également possible de téléverser un autre fichier CSV compatible.
 
-Le fichier CSV original est lu directement et n’est ni copié ni modifié par l’application. Les identifiants sont conservés comme du texte. Le lecteur accepte les séparateurs courants, détecte l’UTF-8 ou le Windows-1252 et traite les octets invalides sans bloquer toute l’importation.
+Le fichier de données n’est pas inclus dans le dépôt. Il faut donc fournir un CSV pour utiliser l’application avec des données. Les identifiants sont conservés comme du texte afin de préserver les zéros initiaux. Les coordonnées manquantes ou invalides ne sont pas inventées.
 
-## Installation sous Windows (PowerShell)
+### Technologies
 
-Depuis le dossier `annuaire_etablissements_app` :
+- Python
+- Streamlit
+- Pandas
+- Plotly
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
+### Lancer l’application
 
-Si l’activation PowerShell est bloquée, utilisez directement l’interpréteur de l’environnement :
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-## Démarrage
+Après avoir installé les dépendances indiquées dans `requirements.txt` :
 
 ```powershell
 python -m streamlit run app.py
-```
-
-Ouvrez l’adresse locale affichée par Streamlit (habituellement `http://localhost:8501`). Pour utiliser un autre fichier, chargez-le dans la barre latérale. Si le fichier fourni n’est pas à son emplacement par défaut, vous pouvez définir `ANNUAIRE_CSV_PATH` avant le démarrage :
-
-```powershell
-$env:ANNUAIRE_CSV_PATH = "C:\chemin\vers\mon_annuaire.csv"
-python -m streamlit run app.py
-```
-
-## Vérification
-
-```powershell
-python -m unittest discover -s tests -v
-```
