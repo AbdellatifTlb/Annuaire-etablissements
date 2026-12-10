@@ -117,6 +117,30 @@ def truthy_series(frame: pd.DataFrame, column: str) -> pd.Series:
     return values.isin({"1", "1.0", "oui", "true", "vrai", "yes"})
 
 
+def filter_quick_view(frame: pd.DataFrame, quick_view: str) -> pd.DataFrame:
+    if quick_view == "all":
+        return frame
+    if quick_view == "open":
+        if "etat" not in frame.columns:
+            raise ValueError("La colonne « etat » est nécessaire pour ce filtre.")
+        is_open = frame["etat"].astype("string").str.strip().str.upper().eq("OUVERT")
+        return frame[is_open.fillna(False)]
+    if quick_view == "phone":
+        if "telephone" not in frame.columns:
+            raise ValueError("La colonne « telephone » est nécessaire pour ce filtre.")
+        has_phone = frame["telephone"].astype("string").str.strip().ne("")
+        return frame[has_phone.fillna(False)]
+    if quick_view == "geolocated":
+        if "latitude" not in frame.columns or "longitude" not in frame.columns:
+            raise ValueError("Les colonnes de coordonnées sont nécessaires pour ce filtre.")
+        has_valid_coordinates = (
+            numeric_series(frame, "latitude").between(-90, 90)
+            & numeric_series(frame, "longitude").between(-180, 180)
+        )
+        return frame[has_valid_coordinates]
+    raise ValueError(f"Vue rapide inconnue : {quick_view}")
+
+
 def filter_annuaire(
     frame: pd.DataFrame,
     search: str,

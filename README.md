@@ -5,20 +5,24 @@ Application Streamlit indépendante pour consulter et analyser les établissemen
 ## Tableau de bord et fonctions
 
 - Indicateurs qui suivent les filtres : nombre d’établissements, établissements ouverts, fiches avec téléphone et établissements géolocalisés.
-- Graphiques interactifs de répartition par type et région, statut public/privé, services et dispositifs, et année d’ouverture lorsque cette information est disponible.
+- Visualisations lisibles : barres classées par type et par service, points classés par région, anneau public/privé, courbe des décennies d’ouverture et classement horizontal des 15 départements; une carte géographique complète le tableau de bord dans son onglet.
 - Recherche rapide par nom, identifiant, commune, code postal, adresse ou contact.
 - Filtres combinables par région, département, type, statut, état, commune et services.
 - Annuaire paginé avec une fiche détaillée qui affiche tous les champs disponibles pour l’établissement.
 - Carte des coordonnées présentes dans le fichier, sans emplacement inventé pour les coordonnées manquantes.
 - Export CSV des résultats actuellement filtrés.
+- Collection de favoris par fichier, avec retrait et export CSV des établissements enregistrés.
+- Bouton pour effacer d’un seul geste tous les filtres actifs.
+- Boutons de filtrage rapide par établissements ouverts, fiches avec téléphone et établissements géolocalisés.
+- Photo locale d’une classe dans l’en-tête et en fond animé discret, avec respect du réglage « réduire les animations » et sans chargement d’image externe.
+- Les graphiques affichent les effectifs exacts; le classement des départements permet la multi-sélection et la sélection directe des barres ou de zones.
+
+Les favoris restent disponibles pendant la session Streamlit en cours. Ils ne modifient pas le fichier source et sont associés au fichier chargé.
+La [photo d’illustration](https://images.unsplash.com/photo-1509062522246-3755977927d7) provient d’Unsplash et est utilisée selon la [licence Unsplash](https://unsplash.com/license).
 
 ## Prérequis
 
-Python 3.10 ou plus récent et le fichier fourni à cet emplacement :
-
-```text
-C:\Users\SuperElectro\Downloads\annuaire_complet.csv
-```
+Python 3.10 ou plus récent et le fichier `annuaire_complet.csv` dans le dossier `Downloads` de votre compte Windows. L’application le détecte automatiquement. Pour conserver le CSV ailleurs, indiquez son chemin avec `ANNUAIRE_CSV_PATH`.
 
 Le fichier CSV original est lu directement et n’est ni copié ni modifié par l’application. Les identifiants sont conservés comme du texte. Le lecteur accepte les séparateurs courants, détecte l’UTF-8 ou le Windows-1252 et traite les octets invalides sans bloquer toute l’importation.
 

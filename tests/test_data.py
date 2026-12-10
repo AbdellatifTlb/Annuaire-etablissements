@@ -2,7 +2,13 @@ import unittest
 
 import pandas as pd
 
-from data_utils import filter_annuaire, load_annuaire, numeric_series, truthy_series
+from data_utils import (
+    filter_annuaire,
+    filter_quick_view,
+    load_annuaire,
+    numeric_series,
+    truthy_series,
+)
 
 
 class LoadAnnuaireTests(unittest.TestCase):
@@ -53,6 +59,25 @@ class DataHelpersTests(unittest.TestCase):
         values = truthy_series(frame, "service")
 
         self.assertEqual(values.tolist(), [True, False, True, False])
+
+    def test_quick_views_keep_only_matching_open_contact_and_mapped_rows(self):
+        frame = pd.DataFrame(
+            {
+                "etat": ["OUVERT", "fermé", None, "OUVERT"],
+                "telephone": ["0102030405", "", "0600000000", None],
+                "latitude": ["48.85", "91", "45.0", "invalid"],
+                "longitude": ["2.35", "2.0", "181", "4.0"],
+            }
+        )
+
+        self.assertEqual(filter_quick_view(frame, "open").index.tolist(), [0, 3])
+        self.assertEqual(filter_quick_view(frame, "phone").index.tolist(), [0, 2])
+        self.assertEqual(filter_quick_view(frame, "geolocated").index.tolist(), [0])
+        self.assertIs(filter_quick_view(frame, "all"), frame)
+
+    def test_quick_view_rejects_unknown_mode(self):
+        with self.assertRaisesRegex(ValueError, "inconnue"):
+            filter_quick_view(pd.DataFrame(), "unknown")
 
     def test_combined_filters_match_search_and_service(self):
         frame = pd.DataFrame(
