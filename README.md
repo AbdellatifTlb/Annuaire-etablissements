@@ -16,8 +16,10 @@ Application Streamlit indépendante pour consulter et analyser les établissemen
 - Boutons de filtrage rapide par établissements ouverts, fiches avec téléphone et établissements géolocalisés.
 - Photo locale d’une classe dans l’en-tête et en fond animé discret, avec respect du réglage « réduire les animations » et sans chargement d’image externe.
 - Les graphiques affichent les effectifs exacts; le classement des départements permet la multi-sélection et la sélection directe des barres ou de zones.
+- Onglet « Méthode Python » : étapes de lecture et de contrôle, résumé de la qualité des données et comparaison mesurée de trois algorithmes de comptage.
 
 Les favoris restent disponibles pendant la session Streamlit en cours. Ils ne modifient pas le fichier source et sont associés au fichier chargé.
+L’atelier compare une boucle Python, `pandas.apply` et une agrégation vectorisée sur un échantillon déterministe de 10 000 lignes maximum. Il vérifie d’abord que les trois approches produisent les mêmes effectifs; les durées sont indicatives et dépendent de l’environnement.
 La [photo d’illustration](https://images.unsplash.com/photo-1509062522246-3755977927d7) provient d’Unsplash et est utilisée selon la [licence Unsplash](https://unsplash.com/license).
 
 ## Prérequis

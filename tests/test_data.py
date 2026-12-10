@@ -3,6 +3,7 @@ import unittest
 import pandas as pd
 
 from data_utils import (
+    data_quality_summary,
     filter_annuaire,
     filter_quick_view,
     load_annuaire,
@@ -41,6 +42,27 @@ class LoadAnnuaireTests(unittest.TestCase):
     def test_rejects_csv_without_required_columns(self):
         with self.assertRaisesRegex(ValueError, "Colonnes requises manquantes"):
             load_annuaire(b"nom;ville\nEcole;Paris\n")
+
+    def test_quality_summary_reports_missing_and_repeated_values_without_filtering(self):
+        frame = pd.DataFrame(
+            {
+                "identifiant_de_l_etablissement": ["001", "001", " "],
+                "nom_etablissement": ["École A", None, "École C"],
+            }
+        )
+
+        summary = data_quality_summary(frame)
+
+        self.assertEqual(
+            summary,
+            {
+                "etablissements": 3,
+                "identifiants_absents": 1,
+                "noms_absents": 1,
+                "identifiants_repetes": 1,
+            },
+        )
+        self.assertEqual(len(frame), 3)
 
 
 class DataHelpersTests(unittest.TestCase):

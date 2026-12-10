@@ -97,6 +97,28 @@ def load_annuaire(source: str | Path | bytes | bytearray | BinaryIO) -> pd.DataF
     return frame
 
 
+def data_quality_summary(frame: pd.DataFrame) -> dict[str, int]:
+    """Summarize incomplete and repeated identifiers without dropping records."""
+    missing_columns = sorted(REQUIRED_COLUMNS.difference(frame.columns))
+    if missing_columns:
+        raise ValueError(
+            "Colonnes requises manquantes : " + ", ".join(missing_columns)
+        )
+
+    identifiers = frame["identifiant_de_l_etablissement"].astype("string").str.strip()
+    names = frame["nom_etablissement"].astype("string").str.strip()
+    missing_identifiers = identifiers.isna() | identifiers.eq("").fillna(True)
+    missing_names = names.isna() | names.eq("").fillna(True)
+    repeated_identifiers = identifiers.loc[~missing_identifiers].duplicated().sum()
+
+    return {
+        "etablissements": len(frame),
+        "identifiants_absents": int(missing_identifiers.sum()),
+        "noms_absents": int(missing_names.sum()),
+        "identifiants_repetes": int(repeated_identifiers),
+    }
+
+
 def display_value(value: object) -> str:
     if pd.isna(value):
         return "Non renseigné"

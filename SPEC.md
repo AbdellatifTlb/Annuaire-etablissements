@@ -37,10 +37,14 @@ context: []
 ## Code Map
 
 - `C:\Users\SuperElectro\Downloads\annuaire_etablissements_app\app.py` — application Streamlit, tableau de bord analytique, chargement, filtres, analyses et fiches.
+- `C:\Users\SuperElectro\Downloads\annuaire_etablissements_app\course_page.py` — page pédagogique sur le pipeline, les contrôles de qualité et les algorithmes.
+- `C:\Users\SuperElectro\Downloads\annuaire_etablissements_app\python_algorithms.py` — variantes de comptage et fonction de chronométrage vérifiant l’égalité des résultats.
+- `C:\Users\SuperElectro\Downloads\annuaire_etablissements_app\data_utils.py` — lecture, filtres et résumé non destructif de la qualité des données.
 - `C:\Users\SuperElectro\Downloads\annuaire_etablissements_app\requirements.txt` — dépendances nécessaires pour créer un environnement Python local.
 - `C:\Users\SuperElectro\Downloads\annuaire_etablissements_app\README.md` — installation, lancement et explication des fonctionnalités.
 - `C:\Users\SuperElectro\Downloads\annuaire_etablissements_app\.streamlit\config.toml` — thème Streamlit de présentation.
 - `C:\Users\SuperElectro\Downloads\annuaire_etablissements_app\tests\test_data.py` — vérification ciblée de la lecture et des cas de données.
+- `C:\Users\SuperElectro\Downloads\annuaire_etablissements_app\tests\test_python_algorithms.py` — équivalence des méthodes de comptage et cas limites.
 
 ## Tasks & Acceptance
 
@@ -49,6 +53,8 @@ context: []
 - [x] `requirements.txt`, `.streamlit/config.toml` — déclarer uniquement les dépendances nécessaires et appliquer une identité visuelle Streamlit cohérente — assurer une installation locale reproductible et une interface professionnelle.
 - [x] `README.md` — documenter création d’environnement, installation, commande de démarrage, source CSV par défaut et téléversement alternatif — permettre à l’utilisateur de lancer seul l’application.
 - [x] `tests/test_data.py` — tester la lecture de l’encodage observé, les champs d’identification et les erreurs de source invalide — éviter les régressions sur le traitement des données.
+- [x] `python_algorithms.py`, `course_page.py` — expliquer le pipeline et comparer une boucle Python, `pandas.apply` et une agrégation vectorisée sur un échantillon limité, en vérifiant que les résultats sont identiques — rendre les notions d’algorithme et de complexité présentables dans l’application.
+- [x] `data_utils.py` — signaler les identifiants et noms absents ainsi que les identifiants répétés sans supprimer ni modifier de ligne — rendre les contrôles de qualité transparents.
 
 **Acceptance Criteria:**
 - Given le CSV fourni, when l’application démarre, then ses caractères accentués, identifiants, colonnes et établissements sont chargés sans modifier le fichier source.
@@ -57,6 +63,8 @@ context: []
 - Given un établissement sélectionné, when l’utilisateur ouvre sa fiche, then toutes les colonnes disponibles sont consultables, y compris les informations de contact, d’adresse, de tutelle, d’enseignement et de localisation lorsqu’elles existent.
 - Given des coordonnées valides, when les résultats filtrés en contiennent, then l’application propose une exploration géographique et ne crée pas de coordonnées pour les valeurs manquantes.
 - Given un CSV absent, vide, illisible ou incompatible, when le chargement est demandé, then l’utilisateur obtient une marche à suivre explicite plutôt qu’un tableau fallacieux.
+- Given des données chargées, when l’utilisateur ouvre « Méthode Python », then il peut consulter les étapes de traitement et le résumé de qualité sans perte ni modification de lignes.
+- Given des lignes avec état et département, when l’utilisateur lance l’atelier, then les trois méthodes affichent des effectifs identiques et leurs durées mesurées sur au plus 10 000 lignes.
 - Given un lancement depuis le nouveau dossier, when l’utilisateur suit le README, then Streamlit démarre sans installation dans le dépôt immobilier ni changement de ses fichiers.
 
 ## Verification

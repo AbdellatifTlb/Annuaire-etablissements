@@ -10,6 +10,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from course_page import render_python_course
 from data_utils import (
     display_value,
     filter_annuaire,
@@ -903,12 +904,13 @@ filtered = filter_quick_view(sidebar_filtered, quick_view)
 st.caption(
     f"Source : {source_label} · {len(source_frame):,} établissements au total".replace(",", " ")
 )
-dashboard_tab, directory_tab, map_tab, favorites_tab = st.tabs(
+dashboard_tab, directory_tab, map_tab, favorites_tab, course_tab = st.tabs(
     [
         ":material/analytics: Tableau de bord",
         ":material/search: Annuaire",
         ":material/map: Carte",
         f":material/favorite: Favoris ({len(favorite_ids)})",
+        ":material/school: Méthode Python",
     ]
 )
 with dashboard_tab:
@@ -933,3 +935,5 @@ with favorites_tab:
     st.subheader("Ma collection")
     st.caption("Vos favoris sont conservés pendant la session et liés au fichier chargé.")
     render_favorites(source_frame, favorite_ids)
+with course_tab:
+    render_python_course(source_frame, source_key)
